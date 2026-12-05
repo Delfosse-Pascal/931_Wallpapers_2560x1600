@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lecteur musique</title>
+<link rel="canonical" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.png" type="image/png">
+<link rel="icon" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/favicondepascal.ico" type="image/x-icon">
+<link rel="stylesheet" type="text/css" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/style.css" onerror="this.remove()">
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/script.js" onerror="this.remove()"></script>
+<script src="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/menu.js" defer onerror="this.remove()"></script>
+<link rel="stylesheet" href="https://filedn.eu/llN3kr5vmyEBPIWCwFj3O6h/Site_Web/basedusite.css" onerror="this.remove()">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body class="page-player">
+<div class="top-bar-wrap">
+<nav class="social-menu">
+  <ul>
+    <li><a href="https://fr.pinterest.com/pascal509/mes-tableaux-tous-genre/" target="_blank" rel="noopener">Pinterest</a></li>
+    <li><a href="https://www.flickr.com/photos/delfossepascal" target="_blank" rel="noopener">Flickr</a></li>
+    <li><a href="https://www.tumblr.com/lestoilesdepascal" target="_blank" rel="noopener">Tumblr</a></li>
+    <li><a href="https://x.com/PascalDelfossee" target="_blank" rel="noopener">X</a></li>
+    <li><a href="https://www.youtube.com/c/DelfossePascal" target="_blank" rel="noopener">YouTube</a></li>
+  </ul>
+</nav>
+<header class="ext-menu-host"></header>
+<div class="app-tb" role="toolbar" aria-label="Barre d'outils">
+  <div class="app-tb-inner">
+    <button type="button" class="tb-btn tb-music" onclick="openMusicPlayer('lecteur.html')">♪ Musique</button>
+    <button type="button" class="tb-btn tb-font" onclick="cycleFont()">A Police</button>
+    <a class="tb-btn tb-home" href="index.html">⌂ Accueil</a>
+    <button type="button" class="tb-btn tb-theme" onclick="toggleTheme()">◐ Mode</button>
+  </div>
+</div>
+</div>
+<main class="content">
+<section class="player-wrap">
+<h1 class="page-title">Lecteur musique</h1>
+<audio id="player" controls preload="metadata" style="width:100%"></audio>
+<div class="player-controls">
+  <button onclick="prevTrack()">⏮ Précédent</button>
+  <button onclick="nextTrack()">Suivant ⏭</button>
+  <label><input type="checkbox" id="loopChk" onchange="setLoop()"> Boucle</label>
+  <label><input type="checkbox" id="shufChk" onchange="setShuffle()"> Aléatoire</label>
+</div>
+<ol id="playlist" class="playlist"></ol>
+</section>
+<script>
+const TRACKS = [{"name": "Musique (1).mp3", "src": "musique/Musique%20%281%29.mp3"}, {"name": "Musique (2).mp3", "src": "musique/Musique%20%282%29.mp3"}, {"name": "Musique (3).mp3", "src": "musique/Musique%20%283%29.mp3"}, {"name": "Musique (4).mp3", "src": "musique/Musique%20%284%29.mp3"}, {"name": "Musique (5).mp3", "src": "musique/Musique%20%285%29.mp3"}, {"name": "Musique (6).mp3", "src": "musique/Musique%20%286%29.mp3"}, {"name": "Musique (7).mp3", "src": "musique/Musique%20%287%29.mp3"}];
+let idx = 0, shuffle=false;
+const player = document.getElementById('player');
+const list = document.getElementById('playlist');
+TRACKS.forEach((t,i)=>{
+  const li=document.createElement('li');
+  li.textContent=t.name;
+  li.onclick=()=>play(i);
+  list.appendChild(li);
+});
+function play(i){
+  idx=i;
+  player.src=TRACKS[i].src;
+  player.play();
+  [...list.children].forEach((el,j)=>el.classList.toggle('active',j===i));
+}
+function nextTrack(){
+  if(shuffle) idx=Math.floor(Math.random()*TRACKS.length);
+  else idx=(idx+1)%TRACKS.length;
+  play(idx);
+}
+function prevTrack(){
+  idx=(idx-1+TRACKS.length)%TRACKS.length;
+  play(idx);
+}
+function setLoop(){ player.loop=document.getElementById('loopChk').checked; }
+function setShuffle(){ shuffle=document.getElementById('shufChk').checked; }
+player.addEventListener('ended', nextTrack);
+if(TRACKS.length) play(0);
+</script>
+</main>
+<script src="assets/site.js"></script>
+</body>
+</html>
